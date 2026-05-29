@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#050505"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<title>COMMAND</title>
+<link rel="manifest" href="manifest.json"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div class="app">
+
+<header class="topbar">
+  <button class="menu" onclick="openModal('About COMMAND','COMMAND is a daily practice of realignment, self-discovery, and flow. The 17 Path is not completed. It is lived.')">☰</button>
+  <img src="command_logo.png" class="mini-logo-img" alt="COMMAND"/>
+  <button class="menu" onclick="resetToday()">↺</button>
+</header>
+
+<section id="home" class="screen active">
+  <section class="brand-card hero-compact">
+    <img src="command_logo.png" class="main-logo" alt="COMMAND logo"/>
+    <p class="kicker">COMMAND • THE 17 PATH</p>
+    <h1>Realign with Purpose.<br/>Move with Intention.<br/>Fly in the Flow State.</h1>
+    <p class="sub">The 17 Path is not completed. It is lived.</p>
+  </section>
+
+  <section class="dashboard-card focus-card">
+    <p class="kicker">TODAY'S COMMAND</p>
+    <h2 id="homeCommand"></h2>
+    <p id="homeThought"></p>
+    <div class="action-row">
+      <button onclick="newHomeCommand()">New Command</button>
+      <button onclick="showScreen('reflections')">Reflect</button>
+    </div>
+  </section>
+
+  <section class="progress-card compact-progress">
+    <div class="ring" id="ritualRing"><span id="ritualPercent">0%</span><small>flow</small></div>
+    <div class="checklist">
+      <div onclick="showScreen('reflections')">Reflection <span id="checkReflection">○</span></div>
+      <div onclick="showScreen('meditate')">Meditation <span id="checkMeditation">○</span></div>
+      <div onclick="showScreen('journal')">Journal <span id="checkJournal">○</span></div>
+    </div>
+  </section>
+
+  <section class="quick-actions home-actions">
+    <button onclick="showScreen('meditate')">Flow Meditation</button>
+    <button onclick="showScreen('growth')">17 Path</button>
+    <button onclick="showScreen('wisdom')">Wisdom</button>
+    <button onclick="showScreen('journal')">Journal</button>
+  </section>
+
+  <section class="archive-card join-journey-card">
+    <p class="kicker">JOIN THE JOURNEY</p>
+    <div class="home-social-list">
+      <a class="home-social-row tiktok" href="https://www.tiktok.com/@the17path" target="_blank" rel="noopener"><span class="social-icon">♫</span><b>TikTok</b><em>@the17path</em></a>
+      <a class="home-social-row instagram" href="https://www.instagram.com/the17.path" target="_blank" rel="noopener"><span class="social-icon">◎</span><b>Instagram</b><em>the17.path</em></a>
+      <a class="home-social-row xsocial" href="https://x.com/the17path" target="_blank" rel="noopener"><span class="social-icon">𝕏</span><b>X</b><em>@the17path</em></a>
+    </div>
+  </section>
+
+  <section class="archive-card home-essentials-card">
+    <p class="kicker">ESSENTIALS</p>
+    <div class="essentials-grid">
+      <button onclick="showScreen('paths')"><b>COMMAND Paths</b><span>Foundation • Flow • Leadership • Mastery</span></button>
+      <button onclick="showScreen('legal')"><b>Legal Disclaimer</b><span>Guidance for reflection and growth</span></button>
+    </div>
+  </section>
+</section>
+
+<section id="reflections" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>REFLECTIONS</p><button onclick="nextReflection()">→</button></div>
+
+  <section class="category-tabs" id="reflectionTabs"></section>
+
+  <section class="daily-reflection expanded">
+    <p class="kicker" id="reflectionCategory"></p>
+    <h2 id="reflectionTitle"></h2>
+    <p id="reflectionBody"></p>
+    <div class="practice-box"><b>Today’s Practice</b><ul id="reflectionPractice"></ul></div>
+    <div class="prompt-box"><b>Journal Prompt</b><p id="reflectionPrompt"></p></div>
+    <h3 class="daily-command" id="reflectionCommand"></h3>
+    <div class="action-row">
+      <button onclick="completeReflection()">Complete</button>
+      <button onclick="favoriteCurrentReflection()">Save</button>
+    </div>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">Reflection Archive</p>
+    <div id="reflectionArchive"></div>
+  </section>
+</section>
+
+<section id="meditate" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>MEDITATE</p><button onclick="nextMeditation()">→</button></div>
+
+  <section class="category-tabs" id="meditationTabs"></section>
+
+  <section class="daily-reflection expanded">
+    <p class="kicker" id="meditationCategory"></p>
+    <h2 id="meditationTitle"></h2>
+    <p id="meditationOpening"></p>
+    <div class="timer-box">
+      <div class="breath-orb" id="breathOrb">Breathe</div>
+      <p id="timerText">60 seconds</p>
+      <button onclick="startMeditationTimer()">Start 60-Second Reset</button>
+    </div>
+    <div class="practice-box"><b>Guided Prompts</b><ul id="meditationPrompts"></ul></div>
+    <h3 class="daily-command" id="meditationAffirmation"></h3>
+    <div class="action-row">
+      <button onclick="completeMeditation()">Complete</button>
+      <button onclick="favoriteCurrentMeditation()">Save</button>
+    </div>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">Meditation Archive</p>
+    <div id="meditationArchive"></div>
+  </section>
+</section>
+
+<section id="wisdom" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>WISDOM</p><button onclick="shuffleWisdom()">↻</button></div>
+
+  <section class="daily-reflection">
+    <p class="kicker">Quote / Mantra of the Moment</p>
+    <h2 id="wisdomMain"></h2>
+    <div class="action-row">
+      <button onclick="shuffleWisdom()">New</button>
+      <button onclick="favoriteCurrentWisdom()">Save</button>
+    </div>
+  </section>
+
+  <section class="category-tabs" id="wisdomTabs"></section>
+
+  <section class="archive-card">
+    <p class="kicker">Deep Quote & Mantra Archive</p>
+    <div id="wisdomArchive"></div>
+  </section>
+
+  
+<section class="archive-card">
+  <p class="kicker">Theme Paths</p>
+  <div class="theme-grid">
+    <button onclick="setTheme('classic')">Classic Gold</button>
+    <button onclick="setTheme('crimson')">Crimson</button>
+    <button onclick="setTheme('obsidian')">Obsidian</button>
+    <button onclick="setTheme('royal')">Royal</button>
+  </div>
+</section>
+
+<section class="archive-card">
+    <p class="kicker">Saved Favorites</p>
+    <div id="favoritesArchive"></div><button onclick="exportUserData()">Export Favorites / Journal</button>
+  </section>
+</section>
+
+<section id="growth" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>GROWTH</p><button onclick="nextLevel()">→</button></div>
+
+  <section class="path-card">
+    <p class="kicker">THE 17 PATH</p>
+    <div class="path-symbol" id="levelNumber">1</div>
+    <h2 id="levelTitle"></h2>
+    <p id="levelText"></p>
+    <div class="practice-box"><b>Level Practice</b><ul id="levelPractice"></ul></div>
+    <button onclick="completeLevel()">Complete Level Practice</button>
+    <button onclick="nextLevel()">Advance Path</button>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">17 Numerology Integration</p>
+    <div class="number-card"><b>1</b><p>Leadership, initiative, independence, identity, decisive action.</p></div>
+    <div class="number-card"><b>7</b><p>Reflection, wisdom, spirituality, analysis, inner truth.</p></div>
+    <div class="number-card"><b>17</b><p>Power with humility. Leadership guided by wisdom. Ambition grounded in purpose.</p></div>
+    <div class="number-card"><b>8</b><p>1 + 7 = 8. Infinity. The never-ending loop of realignment, practice, growth, and flow.</p></div>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">Shadow Balance</p>
+    <h2 id="shadowPrompt"></h2>
+    <button onclick="newShadow()">New Shadow Prompt</button>
+  </section>
+</section>
+
+<section id="journal" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>JOURNAL</p><button onclick="clearJournalConfirm()">⌫</button></div>
+
+  <section class="daily-reflection">
+    <p class="kicker">Structured Journal</p>
+    <div class="journal-prompts" id="journalPromptButtons"></div>
+    <textarea id="journalText" placeholder="What did I learn about myself today?"></textarea>
+    <button onclick="saveJournal()">Save Entry</button>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">Journal Entries</p>
+    <div id="entries"></div>
+  </section>
+</section>
+
+
+<section id="social" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>SOCIAL HUB</p><button onclick="generateSocialPost()">↻</button></div>
+
+  <section class="archive-card">
+    <p class="kicker">Official Socials</p>
+    <h2>COMMAND Handles</h2>
+    <div class="social-grid large">
+      <a class="social-btn tiktok" href="https://www.tiktok.com/@the17path" target="_blank"><div class="social-icon">♫</div><div class="social-label"><b>TikTok</b><span>@the17path</span></div></a>
+      <a class="social-btn instagram" href="https://www.instagram.com/the17.path" target="_blank"><div class="social-icon">◎</div><div class="social-label"><b>Instagram</b><span>the17.path</span></div></a>
+      <a class="social-btn xsocial" href="https://x.com/the17path" target="_blank"><div class="social-icon">𝕏</div><div class="social-label"><b>X</b><span>@the17path</span></div></a>
+      <a class="social-btn youtube" href="#" onclick="openModal('YouTube Shorts','Channel name: COMMAND. Add your YouTube channel link when ready.');return false;"><div class="social-icon">▶</div><div class="social-label"><b>YouTube Shorts</b><span>COMMAND</span></div></a>
+    </div>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">Username Reserve List</p>
+    <div class="number-card"><b>TikTok</b><p>@the17path</p></div>
+    <div class="number-card"><b>Instagram</b><p>the17.path</p></div>
+    <div class="number-card"><b>X</b><p>@the17path</p></div>
+    <div class="number-card"><b>YouTube Shorts</b><p>COMMAND</p></div>
+  </section>
+
+  <section class="archive-card social-builder">
+    <p class="kicker">Launch Tags</p>
+    <h2>Copy-Ready Social Caption</h2>
+    <div class="share-card"><p id="shareCardText"></p></div>
+    <p id="shareCaption" class="caption-box"></p>
+    <button onclick="copySocialCaption()">Copy Caption</button>
+    <button onclick="generateSocialPost()">Generate New Caption</button>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">Reels / Shorts</p>
+    <div id="reelIdeas"></div>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">X Posts</p>
+    <div id="xPosts"></div>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">Carousel Ideas</p>
+    <div id="carouselIdeas"></div>
+  </section>
+</section>
+
+<section id="paths" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>COMMAND PATHS</p><button>⌯</button></div>
+  <section class="archive-card paths-page">
+    <p class="kicker">COMMAND PATHS</p>
+    <h2>Choose the Depth of Your Practice.</h2>
+    <p>COMMAND Paths are designed to deepen the journey without breaking the core experience. The free path begins the practice. Advanced paths expand guided meditations, reflections, leadership work, and the 17 Path system.</p>
+    <div class="tier-grid">
+      <div class="tier-card"><p class="mini">Foundation Path</p><h3>$0</h3><ul><li>Daily Command</li><li>Core reflection prompts</li><li>Journal</li><li>Flow reset sample</li></ul></div>
+      <div class="tier-card"><p class="mini">Flow Path</p><h3>$4.99</h3><span>/month</span><ul><li>Full guided meditation library</li><li>Reset, Focus, Recovery tracks</li><li>Deeper reflection archive</li><li>Saved favorites</li></ul></div>
+      <div class="tier-card"><p class="mini">Mastery Path</p><h3>$39</h3><span>/year</span><ul><li>Best long-term value</li><li>Advanced 17 Path practices</li><li>Leadership and clarity tracks</li><li>All current path packs</li></ul></div>
+      <div class="tier-card featured"><p class="mini">Founder Path</p><h3>$79</h3><span>one-time</span><ul><li>Lifetime path access</li><li>Founder pricing</li><li>Future content packs</li><li>Founding member recognition</li></ul></div>
+    </div>
+    <button onclick="openModal('COMMAND Paths','Foundation Path, Flow Path, Mastery Path, and Founder Path are structured as practice paths, not a sales funnel. Checkout integration can be connected when ready.')">Preview Paths</button>
+  </section>
+</section>
+
+<section id="system" class="screen">
+  <div class="page-head">
+    <button onclick="showScreen('home')">‹</button>
+    <p>COMMAND SYSTEM</p>
+    <button>⌯</button>
+  </div>
+
+  <section class="visual-system-card">
+  <p class="kicker">COMMAND SYSTEM</p>
+  <h2>Identity + Sections</h2>
+  <img src="command_visual_system.png" class="visual-system-img" alt="COMMAND visual system"/>
+</section>
+
+  <section class="archive-card">
+    <p class="kicker">The 17 Path</p>
+    <h2>System Overview</h2>
+    <p>
+      COMMAND is built around daily realignment, self-discovery, meditation, leadership, recovery, wisdom, and grounded growth. The 17 Path is not a ladder to complete. It is an infinite loop to practice every day.
+    </p>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">Core Pillars</p>
+
+    <div class="number-card">
+      <b>Emotional Mastery</b>
+      <p>Control reactions before they control outcomes.</p>
+    </div>
+
+    <div class="number-card">
+      <b>Discipline</b>
+      <p>Standards stronger than moods.</p>
+    </div>
+
+    <div class="number-card">
+      <b>Leadership</b>
+      <p>Create stability instead of chaos.</p>
+    </div>
+
+    <div class="number-card">
+      <b>Recovery</b>
+      <p>Rebuild honestly without shame.</p>
+    </div>
+
+    <div class="number-card">
+      <b>Wisdom</b>
+      <p>Protect the future over the moment.</p>
+    </div>
+  </section>
+</section>
+
+<section id="legal" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>LEGAL</p><button>§</button></div>
+  <section class="archive-card">
+    <p class="kicker">Legal Disclaimer</p>
+    <h2>Guidance for reflection, not professional care.</h2>
+    <p>COMMAND is designed for meditation, journaling, self-discovery, mindset development, leadership reflection, and personal growth. It does not provide medical, psychological, psychiatric, legal, financial, or emergency advice.</p>
+    <p>If you are experiencing a crisis, medical emergency, or thoughts of self-harm, contact local emergency services or a qualified professional immediately.</p>
+    <p>Use COMMAND as a daily practice tool. Your choices, actions, interpretations, and outcomes remain your responsibility.</p>
+  </section>
+  <section class="archive-card">
+    <p class="kicker">Privacy Note</p>
+    <p>This GitHub-ready version stores journal entries, favorites, and progress locally in your browser storage. Do not enter sensitive information you would not want stored on your device.</p>
+  </section>
+</section>
+
+<nav class="bottom-nav">
+  <button class="nav active" onclick="showScreen('home')"><span>⌂</span>Home</button>
+  <button class="nav" onclick="showScreen('reflections')"><span>†</span>Reflect</button>
+  <button class="nav" onclick="showScreen('meditate')"><span>◎</span>Meditate</button>
+  <button class="nav" onclick="showScreen('wisdom')"><span>☉</span>Wisdom</button>
+  <button class="nav" onclick="showScreen('growth')"><span>17</span>Path</button>
+  <button class="nav" onclick="showScreen('journal')"><span>✎</span>Journal</button>
+</nav>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2 id="modalTitle"></h2>
+    <p id="modalBody"></p>
+  </div>
+</div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
